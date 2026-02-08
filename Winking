@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toyin Tomatoes, Be My Valentine 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:radial-gradient(circle at top,#2b0a3d,#0a0014);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+header{
+  padding:40px 20px;
+}
+header h1{
+  font-family:'Great Vibes',cursive;
+  font-size:3rem;
+  color:#ff7eb3;
+}
+section{padding:30px 15px;}
+.card{
+  background:rgba(255,255,255,0.08);
+  padding:20px;
+  border-radius:20px;
+  max-width:800px;
+  margin:20px auto;
+  box-shadow:0 0 25px rgba(255,0,150,0.4);
+}
+button{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+#yesBtn{background:#ff3d81;color:white;}
+#noBtn{background:#555;color:white;position:absolute;}
+iframe{width:100%;max-width:720px;height:360px;border-radius:18px;border:none;box-shadow:0 0 25px rgba(255,0,150,0.5);}
+.heart{position:fixed;font-size:18px;animation:floatUp 6s linear infinite;opacity:.8;}
+@keyframes floatUp{from{transform:translateY(100vh);opacity:0;}to{transform:translateY(-10vh);opacity:1;}}
+#fireworks{position:fixed;top:0;left:0;width:100%;height:100%;background:black;display:none;z-index:9999;color:white;font-size:2.5rem;padding-top:40vh;}
+#coconut{position:fixed;bottom:15px;right:15px;width:120px;cursor:pointer;animation:wiggle 2s infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(0);}50%{transform:rotate(8deg);}}
+#letter{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:9998;padding:40px;color:#ffd6e7;font-size:1.2rem;}
+#letter .inner{max-width:700px;margin:auto;background:#240018;padding:30px;border-radius:20px;}
+.timeline{max-width:700px;margin:auto;text-align:left;}
+.msg{background:#1f1f2f;padding:12px;border-radius:15px;margin:8px 0;}
+.msg.me{background:#3b0033;text-align:right;}
+footer{padding:20px;font-size:.9rem;color:#aaa;}
+</style>
+</head>
+<body><header>
+<h1>My Toyin Tomatoes 💖</h1>
+<p>From Trenton, your hopelessly romantic online admirer 👑</p>
+</header><section class="card">
+<h2>Our Favorite Video of You 🎥</h2>
+<iframe src="https://drive.google.com/file/d/1LPzvyZ3mQtutdt9Zvd9l-CWDXhpgUli8/preview" allow="autoplay"></iframe>
+</section><section class="card">
+<h2>How We Met (Online Love Timeline 💬)</h2>
+<div class="timeline">
+  <div class="msg">Praise: Hi 👋</div>
+  <div class="msg me">Trenton: Hello, I think you’re the most beautiful girl on the internet 😳</div>
+  <div class="msg">Praise: Lol you’re funny</div>
+  <div class="msg me">Trenton: Toyin Tomatoes has entered my heart 🍅❤️</div>
+  <div class="msg">Praise: Oviecoconut is stubborn but cute 😂</div>
+  <div class="msg me">Trenton: And today… I want you as my Valentine.</div>
+</div>
+</section><section class="card">
+<h2>My Royal Valentine Question 👑</h2>
+<p>Across screens, across miles, across stubborn coconuts…<br>My heart bows before you, my Queen Praise.<br>Will you be my Valentine? 💌</p><form action="https://formspree.io/f/mvzbodde" method="POST">
+<input type="hidden" name="message" value="Praise responded to Valentine proposal" />
+<button type="submit" id="yesBtn" name="response" value="YES">YES 💖</button>
+<button type="submit" id="noBtn" name="response" value="NO">NO 😈</button>
+</form>
+</section><div id="fireworks">🎆 SHE SAID YES!!! 🎆<br>Forever starts now, my Toyin Tomatoes 💍</div><!-- Talking Coconut --><img id="coconut" src="https://i.imgur.com/3ZQ3ZqM.png" alt="Coconut" /><!-- Love Letter Popup --><div id="letter">
+  <div class="inner">
+    <h2>My Secret Letter to Toyin Tomatoes 💌</h2>
+    <p>Praise, you appeared in my life through a screen, but you live in my heart like royalty in a palace. You are stubborn like a coconut, but sweet inside. Be my Valentine and let me adore you loudly and forever.</p>
+    <button onclick="document.getElementById('letter').style.display='none'">Close</button>
+  </div>
+</div><!-- Romantic Music --><audio id="bgMusic" src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Kai_Engel/Chapter_One__Cold/Kai_Engel_-_01_-_Snowfall.mp3" loop></audio>
+
+<script>
+// Autoplay music
+window.addEventListener('load',()=>{const m=document.getElementById('bgMusic');m.volume=0.5;m.play().catch(()=>{});});
+
+// Floating hearts with nicknames
+const names=["Praise","Toyin Tomatoes","Oviecoconut","My Queen","Valentine"];
+setInterval(()=>{const h=document.createElement('div');h.className='heart';h.innerText='❤️ '+names[Math.floor(Math.random()*names.length)];h.style.left=Math.random()*100+'vw';document.body.appendChild(h);setTimeout(()=>h.remove(),6000);},500);
+
+// NO button runs away
+const noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('mouseover',()=>{noBtn.style.left=Math.random()*80+'vw';noBtn.style.top=Math.random()*80+'vh';});
+
+// Fireworks on YES
+const yesBtn=document.getElementById('yesBtn');
+const fireworks=document.getElementById('fireworks');
+yesBtn.addEventListener('click',()=>{setTimeout(()=>{fireworks.style.display='block';},300);});
+
+// Talking Coconut
+const coconut=document.getElementById('coconut');
+coconut.onclick=()=>{const msg=new SpeechSynthesisUtterance('I am Oviecoconut. I am stubborn, but I love you. Trenton is crazy about you.');speechSynthesis.speak(msg);};
+
+// Hidden Easter Egg
+let buffer='';
+document.addEventListener('keydown',e=>{buffer+=e.key.toUpperCase();if(buffer.includes('MARRYME')){document.getElementById('letter').style.display='block';buffer='';}});
+</script><footer>
+Made with love by Trenton for Praise 💖
+</footer></body>
+</html>
